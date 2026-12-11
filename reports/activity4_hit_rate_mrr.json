@@ -1,0 +1,182 @@
+{
+    "collection": "ai05_recursive_800",
+    "total_questions": 10,
+    "metrics": {
+        "hit_rate_at_3": 1.0,
+        "hit_rate_at_5": 1.0,
+        "mrr_at_3": 1.0,
+        "mrr_at_5": 1.0
+    },
+    "results": [
+        {
+            "question": "How many sick leave days do employees receive annually?",
+            "relevant_ids": [
+                "policy_01.md_chunk_0"
+            ],
+            "retrieved_ids": [
+                "policy_01.md_chunk_0",
+                "policy_04.md_chunk_0",
+                "policy_14.md_chunk_0",
+                "policy_07.md_chunk_0",
+                "policy_02.md_chunk_0"
+            ],
+            "hit_rate_at_3": 1,
+            "reciprocal_rank_at_3": 1.0,
+            "hit_rate_at_5": 1,
+            "reciprocal_rank_at_5": 1.0
+        },
+        {
+            "question": "What are the standard working hours?",
+            "relevant_ids": [
+                "policy_04.md_chunk_0"
+            ],
+            "retrieved_ids": [
+                "policy_04.md_chunk_0",
+                "policy_03.md_chunk_0",
+                "policy_01.md_chunk_0",
+                "policy_07.md_chunk_0",
+                "policy_05.md_chunk_0"
+            ],
+            "hit_rate_at_3": 1,
+            "reciprocal_rank_at_3": 1.0,
+            "hit_rate_at_5": 1,
+            "reciprocal_rank_at_5": 1.0
+        },
+        {
+            "question": "What are the password security requirements?",
+            "relevant_ids": [
+                "policy_07.md_chunk_0"
+            ],
+            "retrieved_ids": [
+                "policy_07.md_chunk_0",
+                "policy_13.md_chunk_0",
+                "policy_08.md_chunk_0",
+                "policy_10.md_chunk_0",
+                "policy_12.md_chunk_0"
+            ],
+            "hit_rate_at_3": 1,
+            "reciprocal_rank_at_3": 1.0,
+            "hit_rate_at_5": 1,
+            "reciprocal_rank_at_5": 1.0
+        },
+        {
+            "question": "How should employees report security incidents?",
+            "relevant_ids": [
+                "policy_12.md_chunk_0"
+            ],
+            "retrieved_ids": [
+                "policy_12.md_chunk_0",
+                "policy_11.md_chunk_0",
+                "policy_09.md_chunk_0",
+                "policy_19.md_chunk_0",
+                "policy_08.md_chunk_0"
+            ],
+            "hit_rate_at_3": 1,
+            "reciprocal_rank_at_3": 1.0,
+            "hit_rate_at_5": 1,
+            "reciprocal_rank_at_5": 1.0
+        },
+        {
+            "question": "Where should employees store important business files?",
+            "relevant_ids": [
+                "policy_20.md_chunk_0"
+            ],
+            "retrieved_ids": [
+                "policy_20.md_chunk_0",
+                "policy_08.md_chunk_0",
+                "policy_14.md_chunk_0",
+                "policy_18.md_chunk_0",
+                "policy_19.md_chunk_0"
+            ],
+            "hit_rate_at_3": 1,
+            "reciprocal_rank_at_3": 1.0,
+            "hit_rate_at_5": 1,
+            "reciprocal_rank_at_5": 1.0
+        },
+        {
+            "question": "What should employees do when they arrive late?",
+            "relevant_ids": [
+                "policy_02.md_chunk_0"
+            ],
+            "retrieved_ids": [
+                "policy_02.md_chunk_0",
+                "policy_14.md_chunk_0",
+                "policy_04.md_chunk_0",
+                "policy_03.md_chunk_0",
+                "policy_18.md_chunk_0"
+            ],
+            "hit_rate_at_3": 1,
+            "reciprocal_rank_at_3": 1.0,
+            "hit_rate_at_5": 1,
+            "reciprocal_rank_at_5": 1.0
+        },
+        {
+            "question": "What approval is needed to work from home?",
+            "relevant_ids": [
+                "policy_03.md_chunk_0"
+            ],
+            "retrieved_ids": [
+                "policy_03.md_chunk_0",
+                "policy_10.md_chunk_0",
+                "policy_06.md_chunk_0",
+                "policy_16.md_chunk_0",
+                "policy_13.md_chunk_0"
+            ],
+            "hit_rate_at_3": 1,
+            "reciprocal_rank_at_3": 1.0,
+            "hit_rate_at_5": 1,
+            "reciprocal_rank_at_5": 1.0
+        },
+        {
+            "question": "How soon must employees submit reimbursement receipts?",
+            "relevant_ids": [
+                "policy_05.md_chunk_0"
+            ],
+            "retrieved_ids": [
+                "policy_05.md_chunk_0",
+                "policy_06.md_chunk_0",
+                "policy_01.md_chunk_0",
+                "policy_02.md_chunk_0",
+                "policy_17.md_chunk_0"
+            ],
+            "hit_rate_at_3": 1,
+            "reciprocal_rank_at_3": 1.0,
+            "hit_rate_at_5": 1,
+            "reciprocal_rank_at_5": 1.0
+        },
+        {
+            "question": "Who must approve business travel before booking?",
+            "relevant_ids": [
+                "policy_06.md_chunk_0"
+            ],
+            "retrieved_ids": [
+                "policy_06.md_chunk_0",
+                "policy_05.md_chunk_0",
+                "policy_02.md_chunk_0",
+                "policy_13.md_chunk_0",
+                "policy_20.md_chunk_0"
+            ],
+            "hit_rate_at_3": 1,
+            "reciprocal_rank_at_3": 1.0,
+            "hit_rate_at_5": 1,
+            "reciprocal_rank_at_5": 1.0
+        },
+        {
+            "question": "Can employees send sensitive information through personal email?",
+            "relevant_ids": [
+                "policy_08.md_chunk_0"
+            ],
+            "retrieved_ids": [
+                "policy_08.md_chunk_0",
+                "policy_19.md_chunk_0",
+                "policy_03.md_chunk_0",
+                "policy_18.md_chunk_0",
+                "policy_12.md_chunk_0"
+            ],
+            "hit_rate_at_3": 1,
+            "reciprocal_rank_at_3": 1.0,
+            "hit_rate_at_5": 1,
+            "reciprocal_rank_at_5": 1.0
+        }
+    ]
+}

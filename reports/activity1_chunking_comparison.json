@@ -1,0 +1,242 @@
+{
+    "activity": "AI05 Activity 1 - Chunking Comparison",
+    "documents_loaded": 20,
+    "embedding_model": "all-MiniLM-L6-v2",
+    "fixed_chunking": {
+        "strategy": "Fixed character",
+        "chunk_size": 500,
+        "overlap": 0,
+        "collection": "ai05_fixed_500",
+        "total_chunks": 20
+    },
+    "recursive_chunking": {
+        "strategy": "Recursive character",
+        "chunk_size": 800,
+        "overlap": 100,
+        "collection": "ai05_recursive_800",
+        "total_chunks": 20
+    },
+    "queries_tested": 5,
+    "comparison_results": [
+        {
+            "query": "How many sick leave days do employees receive annually?",
+            "fixed_500_top3": [
+                {
+                    "chunk_id": "policy_01.md_chunk_0",
+                    "source": "policy_01.md",
+                    "distance": 0.2643,
+                    "document": "# Leave Policy\n\nEmployees receive 12 casual leave days and 12 sick leave days annually. Leave requests must be submitted through the HR portal and approved by the reporting manager."
+                },
+                {
+                    "chunk_id": "policy_04.md_chunk_0",
+                    "source": "policy_04.md",
+                    "distance": 0.6409,
+                    "document": "# Working Hours\n\nStandard working hours are 9 AM to 6 PM, Monday through Friday, including a one-hour lunch break."
+                },
+                {
+                    "chunk_id": "policy_14.md_chunk_0",
+                    "source": "policy_14.md",
+                    "distance": 0.6775,
+                    "document": "# Employee Exit\n\nDeparting employees must return company equipment and complete the exit process. IT access must be disabled according to company procedures."
+                }
+            ],
+            "recursive_800_100_top3": [
+                {
+                    "chunk_id": "policy_01.md_chunk_0",
+                    "source": "policy_01.md",
+                    "distance": 0.2643,
+                    "document": "# Leave Policy\n\nEmployees receive 12 casual leave days and 12 sick leave days annually. Leave requests must be submitted through the HR portal and approved by the reporting manager."
+                },
+                {
+                    "chunk_id": "policy_04.md_chunk_0",
+                    "source": "policy_04.md",
+                    "distance": 0.6409,
+                    "document": "# Working Hours\n\nStandard working hours are 9 AM to 6 PM, Monday through Friday, including a one-hour lunch break."
+                },
+                {
+                    "chunk_id": "policy_14.md_chunk_0",
+                    "source": "policy_14.md",
+                    "distance": 0.6775,
+                    "document": "# Employee Exit\n\nDeparting employees must return company equipment and complete the exit process. IT access must be disabled according to company procedures."
+                }
+            ],
+            "common_top3_results": 3
+        },
+        {
+            "query": "What are the standard working hours?",
+            "fixed_500_top3": [
+                {
+                    "chunk_id": "policy_04.md_chunk_0",
+                    "source": "policy_04.md",
+                    "distance": 0.2288,
+                    "document": "# Working Hours\n\nStandard working hours are 9 AM to 6 PM, Monday through Friday, including a one-hour lunch break."
+                },
+                {
+                    "chunk_id": "policy_03.md_chunk_0",
+                    "source": "policy_03.md",
+                    "distance": 0.6589,
+                    "document": "# Work From Home\n\nEmployees may request remote work with manager approval. They must remain available during agreed working hours and protect confidential company information."
+                },
+                {
+                    "chunk_id": "policy_01.md_chunk_0",
+                    "source": "policy_01.md",
+                    "distance": 0.6644,
+                    "document": "# Leave Policy\n\nEmployees receive 12 casual leave days and 12 sick leave days annually. Leave requests must be submitted through the HR portal and approved by the reporting manager."
+                }
+            ],
+            "recursive_800_100_top3": [
+                {
+                    "chunk_id": "policy_04.md_chunk_0",
+                    "source": "policy_04.md",
+                    "distance": 0.2288,
+                    "document": "# Working Hours\n\nStandard working hours are 9 AM to 6 PM, Monday through Friday, including a one-hour lunch break."
+                },
+                {
+                    "chunk_id": "policy_03.md_chunk_0",
+                    "source": "policy_03.md",
+                    "distance": 0.6589,
+                    "document": "# Work From Home\n\nEmployees may request remote work with manager approval. They must remain available during agreed working hours and protect confidential company information."
+                },
+                {
+                    "chunk_id": "policy_01.md_chunk_0",
+                    "source": "policy_01.md",
+                    "distance": 0.6644,
+                    "document": "# Leave Policy\n\nEmployees receive 12 casual leave days and 12 sick leave days annually. Leave requests must be submitted through the HR portal and approved by the reporting manager."
+                }
+            ],
+            "common_top3_results": 3
+        },
+        {
+            "query": "What are the password security requirements?",
+            "fixed_500_top3": [
+                {
+                    "chunk_id": "policy_07.md_chunk_0",
+                    "source": "policy_07.md",
+                    "distance": 0.3275,
+                    "document": "# Password Security\n\nEmployees must use strong passwords with at least 12 characters. Passwords must never be shared with colleagues."
+                },
+                {
+                    "chunk_id": "policy_13.md_chunk_0",
+                    "source": "policy_13.md",
+                    "distance": 0.6174,
+                    "document": "# Employee Onboarding\n\nNew employees must complete identity verification, documentation, orientation, and mandatory security training during onboarding."
+                },
+                {
+                    "chunk_id": "policy_08.md_chunk_0",
+                    "source": "policy_08.md",
+                    "distance": 0.639,
+                    "document": "# Data Protection\n\nConfidential company and employee data must only be accessed by authorized personnel. Sensitive information must not be shared through personal email."
+                }
+            ],
+            "recursive_800_100_top3": [
+                {
+                    "chunk_id": "policy_07.md_chunk_0",
+                    "source": "policy_07.md",
+                    "distance": 0.3275,
+                    "document": "# Password Security\n\nEmployees must use strong passwords with at least 12 characters. Passwords must never be shared with colleagues."
+                },
+                {
+                    "chunk_id": "policy_13.md_chunk_0",
+                    "source": "policy_13.md",
+                    "distance": 0.6174,
+                    "document": "# Employee Onboarding\n\nNew employees must complete identity verification, documentation, orientation, and mandatory security training during onboarding."
+                },
+                {
+                    "chunk_id": "policy_08.md_chunk_0",
+                    "source": "policy_08.md",
+                    "distance": 0.639,
+                    "document": "# Data Protection\n\nConfidential company and employee data must only be accessed by authorized personnel. Sensitive information must not be shared through personal email."
+                }
+            ],
+            "common_top3_results": 3
+        },
+        {
+            "query": "How should employees report security incidents?",
+            "fixed_500_top3": [
+                {
+                    "chunk_id": "policy_12.md_chunk_0",
+                    "source": "policy_12.md",
+                    "distance": 0.3997,
+                    "document": "# Incident Reporting\n\nSecurity incidents, suspicious emails, and unauthorized access must be reported to the IT security team immediately."
+                },
+                {
+                    "chunk_id": "policy_11.md_chunk_0",
+                    "source": "policy_11.md",
+                    "distance": 0.5111,
+                    "document": "# Equipment Usage\n\nCompany laptops and devices must be used responsibly and protected from damage. Lost or stolen equipment must be reported immediately."
+                },
+                {
+                    "chunk_id": "policy_09.md_chunk_0",
+                    "source": "policy_09.md",
+                    "distance": 0.541,
+                    "document": "# IT Support\n\nEmployees should report computer and software problems through the IT helpdesk portal. Critical issues should be marked as high priority."
+                }
+            ],
+            "recursive_800_100_top3": [
+                {
+                    "chunk_id": "policy_12.md_chunk_0",
+                    "source": "policy_12.md",
+                    "distance": 0.3997,
+                    "document": "# Incident Reporting\n\nSecurity incidents, suspicious emails, and unauthorized access must be reported to the IT security team immediately."
+                },
+                {
+                    "chunk_id": "policy_11.md_chunk_0",
+                    "source": "policy_11.md",
+                    "distance": 0.5111,
+                    "document": "# Equipment Usage\n\nCompany laptops and devices must be used responsibly and protected from damage. Lost or stolen equipment must be reported immediately."
+                },
+                {
+                    "chunk_id": "policy_09.md_chunk_0",
+                    "source": "policy_09.md",
+                    "distance": 0.541,
+                    "document": "# IT Support\n\nEmployees should report computer and software problems through the IT helpdesk portal. Critical issues should be marked as high priority."
+                }
+            ],
+            "common_top3_results": 3
+        },
+        {
+            "query": "Where should employees store important business files?",
+            "fixed_500_top3": [
+                {
+                    "chunk_id": "policy_20.md_chunk_0",
+                    "source": "policy_20.md",
+                    "distance": 0.2414,
+                    "document": "# Data Backup\n\nImportant business files must be stored in approved company storage locations. Employees should follow IT backup procedures to prevent data loss."
+                },
+                {
+                    "chunk_id": "policy_08.md_chunk_0",
+                    "source": "policy_08.md",
+                    "distance": 0.6562,
+                    "document": "# Data Protection\n\nConfidential company and employee data must only be accessed by authorized personnel. Sensitive information must not be shared through personal email."
+                },
+                {
+                    "chunk_id": "policy_14.md_chunk_0",
+                    "source": "policy_14.md",
+                    "distance": 0.6913,
+                    "document": "# Employee Exit\n\nDeparting employees must return company equipment and complete the exit process. IT access must be disabled according to company procedures."
+                }
+            ],
+            "recursive_800_100_top3": [
+                {
+                    "chunk_id": "policy_20.md_chunk_0",
+                    "source": "policy_20.md",
+                    "distance": 0.2414,
+                    "document": "# Data Backup\n\nImportant business files must be stored in approved company storage locations. Employees should follow IT backup procedures to prevent data loss."
+                },
+                {
+                    "chunk_id": "policy_08.md_chunk_0",
+                    "source": "policy_08.md",
+                    "distance": 0.6562,
+                    "document": "# Data Protection\n\nConfidential company and employee data must only be accessed by authorized personnel. Sensitive information must not be shared through personal email."
+                },
+                {
+                    "chunk_id": "policy_14.md_chunk_0",
+                    "source": "policy_14.md",
+                    "distance": 0.6913,
+                    "document": "# Employee Exit\n\nDeparting employees must return company equipment and complete the exit process. IT access must be disabled according to company procedures."
+                }
+            ],
+            "common_top3_results": 3
+        }
+    ]
+}

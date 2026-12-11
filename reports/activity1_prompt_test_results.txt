@@ -1,0 +1,25 @@
+﻿Ticket: T0001
+Expected: Medium
+Priority: Medium
+Reason: The search relevance issue degrades user experience but does not block essential functionality.
+--------------------------------------------------
+Ticket: T0002
+Expected: Low
+Priority: Low
+Reason: This is a minor visual improvement request.
+--------------------------------------------------
+Ticket: T0003
+Expected: Low
+Priority: Low
+Reason: The small font is a minor usability issue on mobile and does not block core functionality.
+--------------------------------------------------
+Ticket: T0004
+Expected: Critical
+Priority: Critical
+Reason: The production website returns a 500 error for every user, resulting in a complete outage.
+--------------------------------------------------
+Ticket: T0005
+Expected: Low
+Priority: Low
+Reason: This is a minor visual improvement request.
+--------------------------------------------------

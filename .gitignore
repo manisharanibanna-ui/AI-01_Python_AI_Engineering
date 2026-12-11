@@ -8,3 +8,13 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Environment secrets
+.env
+
+# Generated ChromaDB database
+data/chroma_db/
+
+# Python test and lint caches
+.pytest_cache/
+.ruff_cache/

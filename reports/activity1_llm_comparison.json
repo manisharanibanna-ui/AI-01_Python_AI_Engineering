@@ -1,0 +1,28 @@
+{
+    "model": "openai/gpt-oss-120b",
+    "test_samples": 160,
+    "results": {
+        "zero-shot": {
+            "accuracy": 0.825,
+            "macro_f1": 0.7827502504714757,
+            "p95_latency": 3.6522818949946667,
+            "input_tokens": 70007,
+            "output_tokens": 19307,
+            "total_tokens": 89314,
+            "average_latency": 2.4239855106232424,
+            "estimated_cost_usd": 0.02208525,
+            "cost_per_1000_tickets_usd": 0.13803281250000002
+        },
+        "few-shot": {
+            "accuracy": 0.7375,
+            "macro_f1": 0.7130072718742669,
+            "p95_latency": 3.2055835749997628,
+            "input_tokens": 63319,
+            "output_tokens": 20534,
+            "total_tokens": 83853,
+            "average_latency": 2.7622771793738137,
+            "estimated_cost_usd": 0.02181825,
+            "cost_per_1000_tickets_usd": 0.1363640625
+        }
+    }
+}

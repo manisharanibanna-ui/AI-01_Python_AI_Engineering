@@ -1,0 +1,99 @@
+{
+    "collection": "ai05_recursive_800",
+    "k": 5,
+    "total_questions": 5,
+    "average_precision_at_5": 0.2,
+    "average_recall_at_5": 1.0,
+    "results": [
+        {
+            "question": "How many sick leave days do employees receive annually?",
+            "relevant_ids": [
+                "policy_01.md_chunk_0"
+            ],
+            "retrieved_ids": [
+                "policy_01.md_chunk_0",
+                "policy_04.md_chunk_0",
+                "policy_14.md_chunk_0",
+                "policy_07.md_chunk_0",
+                "policy_02.md_chunk_0"
+            ],
+            "relevant_retrieved": [
+                "policy_01.md_chunk_0"
+            ],
+            "precision_at_5": 0.2,
+            "recall_at_5": 1.0
+        },
+        {
+            "question": "What are the standard working hours?",
+            "relevant_ids": [
+                "policy_04.md_chunk_0"
+            ],
+            "retrieved_ids": [
+                "policy_04.md_chunk_0",
+                "policy_03.md_chunk_0",
+                "policy_01.md_chunk_0",
+                "policy_07.md_chunk_0",
+                "policy_05.md_chunk_0"
+            ],
+            "relevant_retrieved": [
+                "policy_04.md_chunk_0"
+            ],
+            "precision_at_5": 0.2,
+            "recall_at_5": 1.0
+        },
+        {
+            "question": "What are the password security requirements?",
+            "relevant_ids": [
+                "policy_07.md_chunk_0"
+            ],
+            "retrieved_ids": [
+                "policy_07.md_chunk_0",
+                "policy_13.md_chunk_0",
+                "policy_08.md_chunk_0",
+                "policy_10.md_chunk_0",
+                "policy_12.md_chunk_0"
+            ],
+            "relevant_retrieved": [
+                "policy_07.md_chunk_0"
+            ],
+            "precision_at_5": 0.2,
+            "recall_at_5": 1.0
+        },
+        {
+            "question": "How should employees report security incidents?",
+            "relevant_ids": [
+                "policy_12.md_chunk_0"
+            ],
+            "retrieved_ids": [
+                "policy_12.md_chunk_0",
+                "policy_11.md_chunk_0",
+                "policy_09.md_chunk_0",
+                "policy_19.md_chunk_0",
+                "policy_08.md_chunk_0"
+            ],
+            "relevant_retrieved": [
+                "policy_12.md_chunk_0"
+            ],
+            "precision_at_5": 0.2,
+            "recall_at_5": 1.0
+        },
+        {
+            "question": "Where should employees store important business files?",
+            "relevant_ids": [
+                "policy_20.md_chunk_0"
+            ],
+            "retrieved_ids": [
+                "policy_20.md_chunk_0",
+                "policy_08.md_chunk_0",
+                "policy_14.md_chunk_0",
+                "policy_18.md_chunk_0",
+                "policy_19.md_chunk_0"
+            ],
+            "relevant_retrieved": [
+                "policy_20.md_chunk_0"
+            ],
+            "precision_at_5": 0.2,
+            "recall_at_5": 1.0
+        }
+    ]
+}

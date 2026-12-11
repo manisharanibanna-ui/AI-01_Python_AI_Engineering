@@ -1,0 +1,247 @@
+{
+    "activity": "AI05 Activity 2 - Hybrid Search and Reranking",
+    "documents_loaded": 20,
+    "embedding_model": "all-MiniLM-L6-v2",
+    "bm25": "BM25Okapi",
+    "fusion_method": "Reciprocal Rank Fusion",
+    "rrf_constant": 60,
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "queries_tested": 5,
+    "results": [
+        {
+            "query": "How many sick leave days do employees receive annually?",
+            "vector_top_3": [
+                "policy_01.md_chunk_0",
+                "policy_04.md_chunk_0",
+                "policy_14.md_chunk_0"
+            ],
+            "bm25_top_3": [
+                "policy_01.md_chunk_0",
+                "policy_16.md_chunk_0",
+                "policy_15.md_chunk_0"
+            ],
+            "rrf_top_3": [
+                {
+                    "chunk_id": "policy_01.md_chunk_0",
+                    "score": 0.032787
+                },
+                {
+                    "chunk_id": "policy_05.md_chunk_0",
+                    "score": 0.030777
+                },
+                {
+                    "chunk_id": "policy_16.md_chunk_0",
+                    "score": 0.030622
+                }
+            ],
+            "reranked_top_3": [
+                {
+                    "chunk_id": "policy_01.md_chunk_0",
+                    "source": "policy_01.md",
+                    "score": 9.309,
+                    "document": "# Leave Policy\n\nEmployees receive 12 casual leave days and 12 sick leave days annually. Leave requests must be submitted through the HR portal and approved by the reporting manager."
+                },
+                {
+                    "chunk_id": "policy_05.md_chunk_0",
+                    "source": "policy_05.md",
+                    "score": -8.2029,
+                    "document": "# Reimbursement Policy\n\nEmployees can claim approved business expenses by submitting receipts and reimbursement forms within 30 days of the expense."
+                },
+                {
+                    "chunk_id": "policy_15.md_chunk_0",
+                    "source": "policy_15.md",
+                    "score": -9.475,
+                    "document": "# Maternity Leave\n\nEligible employees may apply for maternity leave according to applicable employment laws and company procedures. Requests should be coordinated with HR."
+                }
+            ]
+        },
+        {
+            "query": "What are the standard working hours?",
+            "vector_top_3": [
+                "policy_04.md_chunk_0",
+                "policy_03.md_chunk_0",
+                "policy_01.md_chunk_0"
+            ],
+            "bm25_top_3": [
+                "policy_04.md_chunk_0",
+                "policy_03.md_chunk_0",
+                "policy_02.md_chunk_0"
+            ],
+            "rrf_top_3": [
+                {
+                    "chunk_id": "policy_04.md_chunk_0",
+                    "score": 0.032787
+                },
+                {
+                    "chunk_id": "policy_03.md_chunk_0",
+                    "score": 0.032258
+                },
+                {
+                    "chunk_id": "policy_01.md_chunk_0",
+                    "score": 0.031498
+                }
+            ],
+            "reranked_top_3": [
+                {
+                    "chunk_id": "policy_04.md_chunk_0",
+                    "source": "policy_04.md",
+                    "score": 8.8019,
+                    "document": "# Working Hours\n\nStandard working hours are 9 AM to 6 PM, Monday through Friday, including a one-hour lunch break."
+                },
+                {
+                    "chunk_id": "policy_03.md_chunk_0",
+                    "source": "policy_03.md",
+                    "score": -7.7549,
+                    "document": "# Work From Home\n\nEmployees may request remote work with manager approval. They must remain available during agreed working hours and protect confidential company information."
+                },
+                {
+                    "chunk_id": "policy_01.md_chunk_0",
+                    "source": "policy_01.md",
+                    "score": -10.0936,
+                    "document": "# Leave Policy\n\nEmployees receive 12 casual leave days and 12 sick leave days annually. Leave requests must be submitted through the HR portal and approved by the reporting manager."
+                }
+            ]
+        },
+        {
+            "query": "What are the password security requirements?",
+            "vector_top_3": [
+                "policy_07.md_chunk_0",
+                "policy_13.md_chunk_0",
+                "policy_08.md_chunk_0"
+            ],
+            "bm25_top_3": [
+                "policy_07.md_chunk_0",
+                "policy_04.md_chunk_0",
+                "policy_12.md_chunk_0"
+            ],
+            "rrf_top_3": [
+                {
+                    "chunk_id": "policy_07.md_chunk_0",
+                    "score": 0.032787
+                },
+                {
+                    "chunk_id": "policy_13.md_chunk_0",
+                    "score": 0.031754
+                },
+                {
+                    "chunk_id": "policy_12.md_chunk_0",
+                    "score": 0.031258
+                }
+            ],
+            "reranked_top_3": [
+                {
+                    "chunk_id": "policy_07.md_chunk_0",
+                    "source": "policy_07.md",
+                    "score": 5.1057,
+                    "document": "# Password Security\n\nEmployees must use strong passwords with at least 12 characters. Passwords must never be shared with colleagues."
+                },
+                {
+                    "chunk_id": "policy_13.md_chunk_0",
+                    "source": "policy_13.md",
+                    "score": -6.9956,
+                    "document": "# Employee Onboarding\n\nNew employees must complete identity verification, documentation, orientation, and mandatory security training during onboarding."
+                },
+                {
+                    "chunk_id": "policy_08.md_chunk_0",
+                    "source": "policy_08.md",
+                    "score": -9.7993,
+                    "document": "# Data Protection\n\nConfidential company and employee data must only be accessed by authorized personnel. Sensitive information must not be shared through personal email."
+                }
+            ]
+        },
+        {
+            "query": "How should employees report security incidents?",
+            "vector_top_3": [
+                "policy_12.md_chunk_0",
+                "policy_11.md_chunk_0",
+                "policy_09.md_chunk_0"
+            ],
+            "bm25_top_3": [
+                "policy_12.md_chunk_0",
+                "policy_09.md_chunk_0",
+                "policy_13.md_chunk_0"
+            ],
+            "rrf_top_3": [
+                {
+                    "chunk_id": "policy_12.md_chunk_0",
+                    "score": 0.032787
+                },
+                {
+                    "chunk_id": "policy_09.md_chunk_0",
+                    "score": 0.032002
+                },
+                {
+                    "chunk_id": "policy_17.md_chunk_0",
+                    "score": 0.03009
+                }
+            ],
+            "reranked_top_3": [
+                {
+                    "chunk_id": "policy_12.md_chunk_0",
+                    "source": "policy_12.md",
+                    "score": 5.1364,
+                    "document": "# Incident Reporting\n\nSecurity incidents, suspicious emails, and unauthorized access must be reported to the IT security team immediately."
+                },
+                {
+                    "chunk_id": "policy_09.md_chunk_0",
+                    "source": "policy_09.md",
+                    "score": -1.0403,
+                    "document": "# IT Support\n\nEmployees should report computer and software problems through the IT helpdesk portal. Critical issues should be marked as high priority."
+                },
+                {
+                    "chunk_id": "policy_19.md_chunk_0",
+                    "source": "policy_19.md",
+                    "score": -1.7877,
+                    "document": "# Email Policy\n\nEmployees must use official company email for business communication. Suspicious attachments and phishing messages must be reported."
+                }
+            ]
+        },
+        {
+            "query": "Where should employees store important business files?",
+            "vector_top_3": [
+                "policy_20.md_chunk_0",
+                "policy_08.md_chunk_0",
+                "policy_14.md_chunk_0"
+            ],
+            "bm25_top_3": [
+                "policy_20.md_chunk_0",
+                "policy_09.md_chunk_0",
+                "policy_06.md_chunk_0"
+            ],
+            "rrf_top_3": [
+                {
+                    "chunk_id": "policy_20.md_chunk_0",
+                    "score": 0.032787
+                },
+                {
+                    "chunk_id": "policy_06.md_chunk_0",
+                    "score": 0.031025
+                },
+                {
+                    "chunk_id": "policy_19.md_chunk_0",
+                    "score": 0.030769
+                }
+            ],
+            "reranked_top_3": [
+                {
+                    "chunk_id": "policy_20.md_chunk_0",
+                    "source": "policy_20.md",
+                    "score": 7.5307,
+                    "document": "# Data Backup\n\nImportant business files must be stored in approved company storage locations. Employees should follow IT backup procedures to prevent data loss."
+                },
+                {
+                    "chunk_id": "policy_09.md_chunk_0",
+                    "source": "policy_09.md",
+                    "score": -7.7466,
+                    "document": "# IT Support\n\nEmployees should report computer and software problems through the IT helpdesk portal. Critical issues should be marked as high priority."
+                },
+                {
+                    "chunk_id": "policy_19.md_chunk_0",
+                    "source": "policy_19.md",
+                    "score": -7.7753,
+                    "document": "# Email Policy\n\nEmployees must use official company email for business communication. Suspicious attachments and phishing messages must be reported."
+                }
+            ]
+        }
+    ]
+}

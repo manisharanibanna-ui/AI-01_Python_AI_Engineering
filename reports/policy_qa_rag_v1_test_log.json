@@ -1,0 +1,567 @@
+
+import os
+import json
+import time
+import statistics
+from pathlib import Path
+
+import chromadb
+from dotenv import load_dotenv
+from openai import OpenAI
+from sentence_transformers import SentenceTransformer
+
+
+# ==========================================
+# 1. PROJECT CONFIGURATION
+# ==========================================
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+POLICY_DIR = PROJECT_ROOT / "data" / "policies"
+DATASET_PATH = PROJECT_ROOT / "data" / "policy_qa_test_questions_30.json"
+CHROMA_DIR = PROJECT_ROOT / "data" / "chroma_db"
+REPORT_DIR = PROJECT_ROOT / "reports"
+
+REPORT_DIR.mkdir(parents=True, exist_ok=True)
+
+load_dotenv(PROJECT_ROOT / ".env")
+
+api_key = os.getenv("GROQ_API_KEY")
+
+if not api_key:
+    raise ValueError("GROQ_API_KEY not found in .env")
+
+client = OpenAI(
+    api_key=api_key,
+    base_url="https://api.groq.com/openai/v1",
+    timeout=30.0,
+    max_retries=2
+)
+
+MODEL = "openai/gpt-oss-120b"
+EMBEDDING_MODEL = "all-MiniLM-L6-v2"
+
+COLLECTION_NAME = "policy_qa_rag_v1"
+TOP_K = 3
+RELEVANCE_THRESHOLD = 0.70
+
+
+# ==========================================
+# 2. INITIALIZE EMBEDDING MODEL AND DATABASE
+# ==========================================
+
+print("Loading embedding model...")
+
+embedding_model = SentenceTransformer(EMBEDDING_MODEL)
+
+chroma_client = chromadb.PersistentClient(path=str(CHROMA_DIR))
+
+collection = None
+
+
+# ==========================================
+# 3. LOAD AND CHUNK POLICY DOCUMENTS
+# ==========================================
+
+def load_policy_documents():
+    documents = []
+
+    for file_path in sorted(POLICY_DIR.glob("*.md")):
+        with open(file_path, "r", encoding="utf-8") as file:
+            content = file.read()
+
+        documents.append({
+            "source": file_path.name,
+            "content": content
+        })
+
+    return documents
+
+
+def chunk_text(text, chunk_size=600, overlap=100):
+    chunks = []
+
+    start = 0
+
+    while start < len(text):
+        end = start + chunk_size
+        chunk = text[start:end].strip()
+
+        if chunk:
+            chunks.append(chunk)
+
+        start += chunk_size - overlap
+
+    return chunks
+
+
+# ==========================================
+# 4. INGEST POLICY DOCUMENTS
+# ==========================================
+
+def ingest():
+
+    global collection
+
+    print("\nLoading policy documents...")
+
+    documents = load_policy_documents()
+
+    all_chunks = []
+    all_ids = []
+    all_metadata = []
+
+    for document in documents:
+
+        chunks = chunk_text(document["content"])
+
+        for index, chunk in enumerate(chunks):
+
+            chunk_id = (
+                f"{Path(document['source']).stem}_chunk_{index}"
+            )
+
+            all_chunks.append(chunk)
+            all_ids.append(chunk_id)
+
+            all_metadata.append({
+                "source": document["source"],
+                "chunk_id": chunk_id
+            })
+
+    print("Policy files loaded:", len(documents))
+    print("Chunks created:", len(all_chunks))
+
+    existing = [
+        item.name
+        for item in chroma_client.list_collections()
+    ]
+
+    if COLLECTION_NAME in existing:
+        chroma_client.delete_collection(COLLECTION_NAME)
+
+    collection = chroma_client.create_collection(
+        name=COLLECTION_NAME,
+        metadata={"hnsw:space": "cosine"}
+    )
+
+    embeddings = embedding_model.encode(
+        all_chunks,
+        show_progress_bar=True
+    ).tolist()
+
+    collection.add(
+        ids=all_ids,
+        documents=all_chunks,
+        metadatas=all_metadata,
+        embeddings=embeddings
+    )
+
+    print("Chunks stored:", collection.count())
+    print("ChromaDB ingestion completed.")
+
+
+# ==========================================
+# 5. RETRIEVE RELEVANT POLICY CHUNKS
+# ==========================================
+
+def retrieve(query, top_k=TOP_K):
+
+    query_embedding = embedding_model.encode(
+        [query]
+    ).tolist()
+
+    results = collection.query(
+        query_embeddings=query_embedding,
+        n_results=top_k
+    )
+
+    retrieved = []
+
+    for index in range(len(results["ids"][0])):
+
+        retrieved.append({
+            "chunk_id": results["ids"][0][index],
+            "document": results["documents"][0][index],
+            "metadata": results["metadatas"][0][index],
+            "distance": results["distances"][0][index]
+        })
+
+    return retrieved
+
+
+# ==========================================
+# 6. GENERATE GROUNDED ANSWER
+# ==========================================
+
+def answer(query):
+
+    retrieved = retrieve(query, TOP_K)
+
+    relevant = [
+        item for item in retrieved
+        if item["distance"] <= RELEVANCE_THRESHOLD
+    ]
+
+    # Refuse when no relevant policy context is found.
+
+    if not relevant:
+
+        return {
+            "answer": (
+                "I don't know based on the available policy documents."
+            ),
+            "retrieved": retrieved,
+            "relevant": relevant,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "llm_called": False
+        }
+
+    context = "\n\n".join(
+        f"[{item['chunk_id']}]\n{item['document']}"
+        for item in relevant
+    )
+
+    prompt = f"""
+You are a company HR and IT policy assistant.
+
+Answer the question using only the supplied policy context.
+
+Rules:
+1. Do not use outside knowledge.
+2. Do not invent policy information.
+3. If the context does not answer the question, say:
+   "I don't know based on the available policy documents."
+4. Cite every factual answer using its exact chunk ID.
+5. Use citations in square brackets, for example:
+   [policy_01_chunk_0]
+
+Policy Context:
+{context}
+
+Question:
+{query}
+
+Answer:
+"""
+
+    response = client.chat.completions.create(
+        model=MODEL,
+        messages=[
+            {
+                "role": "system",
+                "content": (
+                    "You are a policy assistant. "
+                    "Use only the provided policy context."
+                )
+            },
+            {
+                "role": "user",
+                "content": prompt
+            }
+        ],
+        temperature=0.2,
+        max_tokens=500
+    )
+
+    generated_answer = response.choices[0].message.content or ""
+
+    usage = response.usage
+
+    prompt_tokens = usage.prompt_tokens if usage else 0
+    completion_tokens = usage.completion_tokens if usage else 0
+    total_tokens = usage.total_tokens if usage else 0
+
+    return {
+        "answer": generated_answer,
+        "retrieved": retrieved,
+        "relevant": relevant,
+        "prompt_tokens": prompt_tokens,
+        "completion_tokens": completion_tokens,
+        "total_tokens": total_tokens,
+        "llm_called": True
+    }
+
+
+# ==========================================
+# 7. RUN 30-QUESTION BASELINE EVALUATION
+# ==========================================
+
+def run_smoke_test():
+
+    with open(DATASET_PATH, "r", encoding="utf-8-sig") as file:
+        questions = json.load(file)
+
+    test_results = []
+
+    print("\nRAG V1 - 30 QUESTION PERFORMANCE BASELINE")
+    print("==========================================")
+
+    for item in questions:
+
+        question_id = item["id"]
+        query = item["question"]
+        expected_source = item["source"]
+        answerable = item["answerable"]
+
+        print("\n" + "=" * 65)
+        print(f"TEST {question_id}: {query}")
+        print("=" * 65)
+
+        # Measure complete question-processing latency.
+
+        start_time = time.perf_counter()
+
+        result = answer(query)
+
+        latency_seconds = time.perf_counter() - start_time
+
+        generated_answer = result["answer"]
+        retrieved = result["retrieved"]
+        relevant = result["relevant"]
+
+        print("\nRETRIEVED CHUNKS:")
+
+        for rank, chunk in enumerate(retrieved, start=1):
+
+            print(
+                "Rank:", rank,
+                "|", chunk["chunk_id"],
+                "| Source:", chunk["metadata"]["source"],
+                "| Distance:", round(chunk["distance"], 4)
+            )
+
+        print("\nGENERATED ANSWER:")
+        print(generated_answer)
+
+        retrieved_sources = [
+            chunk["metadata"]["source"]
+            for chunk in retrieved
+        ]
+
+        relevant_sources = [
+            chunk["metadata"]["source"]
+            for chunk in relevant
+        ]
+
+        retrieval_rank = (
+            retrieved_sources.index(expected_source) + 1
+            if answerable and expected_source in retrieved_sources
+            else None
+        )
+
+        source_match = (
+            expected_source in relevant_sources
+            if answerable else None
+        )
+
+        citation_present = (
+            any(
+                chunk["chunk_id"] in generated_answer
+                for chunk in relevant
+            )
+            if answerable else None
+        )
+
+        refusal = "I don't know" in generated_answer
+
+        if answerable:
+
+            auto_check = (
+                source_match
+                and citation_present
+                and not refusal
+            )
+
+        else:
+
+            auto_check = refusal
+
+        print("\nEXPECTED ANSWER:")
+        print(item["expected_answer"])
+
+        print("SOURCE MATCH:", source_match)
+        print("CITATION PRESENT:", citation_present)
+        print("RETRIEVAL RANK:", retrieval_rank)
+        print("REFUSAL:", refusal)
+        print("AUTOMATED CHECK:", "PASS" if auto_check else "REVIEW")
+
+        print("LATENCY (seconds):", round(latency_seconds, 4))
+        print("PROMPT TOKENS:", result["prompt_tokens"])
+        print("COMPLETION TOKENS:", result["completion_tokens"])
+        print("TOTAL TOKENS:", result["total_tokens"])
+
+        test_results.append({
+            "question_id": question_id,
+            "question": query,
+            "answerable": answerable,
+            "expected_answer": item["expected_answer"],
+            "expected_source": expected_source,
+            "generated_answer": generated_answer,
+            "retrieved_sources": retrieved_sources,
+            "relevant_sources": relevant_sources,
+            "retrieval_rank": retrieval_rank,
+            "source_match": source_match,
+            "citation_present": citation_present,
+            "refusal": refusal,
+            "latency_seconds": round(latency_seconds, 4),
+            "prompt_tokens": result["prompt_tokens"],
+            "completion_tokens": result["completion_tokens"],
+            "total_tokens": result["total_tokens"],
+            "llm_called": result["llm_called"],
+            "automated_check": "PASS" if auto_check else "REVIEW"
+        })
+
+    # ======================================
+    # 8. CALCULATE RETRIEVAL METRICS
+    # ======================================
+
+    answerable_results = [
+        result for result in test_results
+        if result["answerable"]
+    ]
+
+    total_answerable = len(answerable_results)
+
+    hits_at_3 = sum(
+        result["retrieval_rank"] is not None
+        and result["retrieval_rank"] <= 3
+        for result in answerable_results
+    )
+
+    reciprocal_ranks = [
+        1 / result["retrieval_rank"]
+        if result["retrieval_rank"] is not None
+        else 0
+        for result in answerable_results
+    ]
+
+    hit_rate_at_3 = (
+        hits_at_3 / total_answerable
+        if total_answerable else 0
+    )
+
+    mrr_at_3 = (
+        sum(reciprocal_ranks) / total_answerable
+        if total_answerable else 0
+    )
+
+    passed = sum(
+        result["automated_check"] == "PASS"
+        for result in test_results
+    )
+
+    # ======================================
+    # 9. CALCULATE PERFORMANCE METRICS
+    # ======================================
+
+    latencies = [
+        result["latency_seconds"]
+        for result in test_results
+    ]
+
+    total_prompt_tokens = sum(
+        result["prompt_tokens"]
+        for result in test_results
+    )
+
+    total_completion_tokens = sum(
+        result["completion_tokens"]
+        for result in test_results
+    )
+
+    total_tokens = sum(
+        result["total_tokens"]
+        for result in test_results
+    )
+
+    llm_calls = sum(
+        result["llm_called"]
+        for result in test_results
+    )
+
+    average_latency = (
+        statistics.mean(latencies)
+        if latencies else 0
+    )
+
+    median_latency = (
+        statistics.median(latencies)
+        if latencies else 0
+    )
+
+    print("\n" + "=" * 65)
+    print("FINAL EVALUATION SUMMARY")
+    print("=" * 65)
+
+    print("Total questions:", len(test_results))
+    print("Answerable questions:", total_answerable)
+    print("Unanswerable questions:", len(test_results) - total_answerable)
+    print("Automated checks passed:", passed)
+    print("Needs review:", len(test_results) - passed)
+
+    print("\nRETRIEVAL METRICS")
+    print("-----------------")
+    print("Hit Rate@3:", round(hit_rate_at_3, 4))
+    print("MRR@3:", round(mrr_at_3, 4))
+    print("Successful retrievals:", hits_at_3, "/", total_answerable)
+
+    print("\nPERFORMANCE METRICS")
+    print("-------------------")
+    print("Average latency (seconds):", round(average_latency, 4))
+    print("Median latency (seconds):", round(median_latency, 4))
+    print("Total prompt tokens:", total_prompt_tokens)
+    print("Total completion tokens:", total_completion_tokens)
+    print("Total tokens:", total_tokens)
+    print("LLM calls:", llm_calls)
+
+    # ======================================
+    # 10. SAVE SEPARATE PERFORMANCE REPORT
+    # ======================================
+
+    report_path = (
+        REPORT_DIR /
+        "policy_qa_rag_v1_eval30_performance_test_log.json"
+    )
+
+    summary = {
+        "total_questions": len(test_results),
+        "answerable_questions": total_answerable,
+        "unanswerable_questions": len(test_results) - total_answerable,
+        "automated_checks_passed": passed,
+        "needs_review": len(test_results) - passed,
+        "hit_rate_at_3": hit_rate_at_3,
+        "mrr_at_3": mrr_at_3,
+        "successful_retrievals": hits_at_3,
+        "average_latency_seconds": average_latency,
+        "median_latency_seconds": median_latency,
+        "total_prompt_tokens": total_prompt_tokens,
+        "total_completion_tokens": total_completion_tokens,
+        "total_tokens": total_tokens,
+        "llm_calls": llm_calls
+    }
+
+    report = {
+        "summary": summary,
+        "results": test_results
+    }
+
+    with open(report_path, "w", encoding="utf-8") as file:
+        json.dump(report, file, indent=4, ensure_ascii=False)
+
+    print("\nPerformance evaluation report saved to:", report_path)
+
+
+# ==========================================
+# 11. MAIN EXECUTION
+# ==========================================
+
+if __name__ == "__main__":
+
+    ingest()
+
+    run_smoke_test()
+
+    print("\nPOLICY Q&A RAG V1 PERFORMANCE EVALUATION COMPLETED")

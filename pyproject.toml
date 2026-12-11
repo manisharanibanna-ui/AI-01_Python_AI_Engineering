@@ -8,11 +8,19 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "chromadb>=1.5.9",
     "httpx>=0.29.0",
+    "joblib>=1.6.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
     "openai>=3.66.0",
+    "pandas>=3.1.2",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
+    "python-dotenv>=1.2.4",
+    "rank-bm25>=0.2.2",
     "scikit-learn>=1.9.1",
+    "sentence-transformers>=6.3.0",
 ]
 
 [project.scripts]
@@ -44,6 +52,7 @@ src = ["src"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "B905"]
 
 [tool.ruff.format]
 quote-style = "double"

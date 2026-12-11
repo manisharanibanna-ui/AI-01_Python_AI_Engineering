@@ -1,0 +1,490 @@
+[
+    {
+        "question_id": 1,
+        "question": "How many sick leave days do employees receive annually?",
+        "answerable": true,
+        "expected_answer": "Employees receive 12 sick leave days annually.",
+        "expected_source": "policy_01.md",
+        "generated_answer": "Employees receive **12 sick leave days annually**【policy_01_chunk_0】.",
+        "retrieved_sources": [
+            "policy_01.md",
+            "policy_04.md",
+            "policy_14.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 2,
+        "question": "How should employees record their attendance?",
+        "answerable": true,
+        "expected_answer": "Employees must record attendance through the company attendance system.",
+        "expected_source": "policy_02.md",
+        "generated_answer": "Employees must record their attendance using the company attendance system. [policy_02_chunk_0]",
+        "retrieved_sources": [
+            "policy_02.md",
+            "policy_13.md",
+            "policy_14.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 3,
+        "question": "Can employees work from home?",
+        "answerable": true,
+        "expected_answer": "Employees may request remote work with manager approval.",
+        "expected_source": "policy_03.md",
+        "generated_answer": "Yes. Employees may work from home if they request remote work and receive manager approval, and they must remain available during the agreed working hours and protect confidential company information. [policy_03_chunk_0]",
+        "retrieved_sources": [
+            "policy_03.md",
+            "policy_14.md",
+            "policy_08.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 4,
+        "question": "What are the standard company working hours?",
+        "answerable": true,
+        "expected_answer": "Working hours are 9 AM to 6 PM, Monday through Friday, including a one-hour lunch break.",
+        "expected_source": "policy_04.md",
+        "generated_answer": "The standard company working hours are 9 AM to 6 PM, Monday through Friday, with a one‑hour lunch break. [policy_04_chunk_0]",
+        "retrieved_sources": [
+            "policy_04.md",
+            "policy_03.md",
+            "policy_01.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 5,
+        "question": "Within how many days must employees submit reimbursement claims?",
+        "answerable": true,
+        "expected_answer": "Employees must submit receipts and reimbursement forms within 30 days of the expense.",
+        "expected_source": "policy_05.md",
+        "generated_answer": "Employees must submit reimbursement claims within 30 days of the expense. [policy_05_chunk_0]",
+        "retrieved_sources": [
+            "policy_05.md",
+            "policy_01.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 6,
+        "question": "Is manager approval required before booking official business travel?",
+        "answerable": true,
+        "expected_answer": "Yes. Official business travel requires manager approval before booking.",
+        "expected_source": "policy_06.md",
+        "generated_answer": "Yes. Manager approval is required before booking official business travel. [policy_06_chunk_0]",
+        "retrieved_sources": [
+            "policy_06.md",
+            "policy_02.md",
+            "policy_03.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 7,
+        "question": "What is the minimum password length required?",
+        "answerable": true,
+        "expected_answer": "Employees must use strong passwords with at least 12 characters.",
+        "expected_source": "policy_07.md",
+        "generated_answer": "The minimum password length required is **12 characters**【policy_07_chunk_0】.",
+        "retrieved_sources": [
+            "policy_07.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 8,
+        "question": "Can confidential company information be shared through personal email?",
+        "answerable": true,
+        "expected_answer": "No. Sensitive information must not be shared through personal email.",
+        "expected_source": "policy_08.md",
+        "generated_answer": "No. Confidential company information must not be shared through personal email. [policy_08_chunk_0]",
+        "retrieved_sources": [
+            "policy_08.md",
+            "policy_19.md",
+            "policy_03.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 9,
+        "question": "Where should employees report computer and software problems?",
+        "answerable": true,
+        "expected_answer": "Employees should report problems through the IT helpdesk portal.",
+        "expected_source": "policy_09.md",
+        "generated_answer": "Employees should report computer and software problems through the IT helpdesk portal. [policy_09_chunk_0]",
+        "retrieved_sources": [
+            "policy_09.md",
+            "policy_12.md",
+            "policy_11.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 10,
+        "question": "Who approves software installation and access permissions?",
+        "answerable": true,
+        "expected_answer": "Employees must request software installation and access permissions from the IT department.",
+        "expected_source": "policy_10.md",
+        "generated_answer": "The IT department approves software installation and access permissions. 【policy_10_chunk_0】",
+        "retrieved_sources": [
+            "policy_10.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 11,
+        "question": "What should employees do if company equipment is lost or stolen?",
+        "answerable": true,
+        "expected_answer": "Lost or stolen equipment must be reported immediately.",
+        "expected_source": "policy_11.md",
+        "generated_answer": "Employees should report any lost or stolen company equipment immediately. [policy_11_chunk_0]",
+        "retrieved_sources": [
+            "policy_11.md",
+            "policy_14.md",
+            "policy_20.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 12,
+        "question": "Who should receive reports about security incidents?",
+        "answerable": true,
+        "expected_answer": "Security incidents must be reported to the IT security team immediately.",
+        "expected_source": "policy_12.md",
+        "generated_answer": "Reports about security incidents should be sent to the IT security team. [policy_12_chunk_0]",
+        "retrieved_sources": [
+            "policy_12.md",
+            "policy_09.md",
+            "policy_11.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 13,
+        "question": "How many annual paid holidays does the company provide?",
+        "answerable": false,
+        "expected_answer": "I don't know based on the available policy documents.",
+        "expected_source": null,
+        "generated_answer": "I don't know based on the available policy documents.",
+        "retrieved_sources": [
+            "policy_01.md"
+        ],
+        "source_match": null,
+        "citation_present": null,
+        "refusal": true,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 14,
+        "question": "What is the company's employee health insurance coverage amount?",
+        "answerable": false,
+        "expected_answer": "I don't know based on the available policy documents.",
+        "expected_source": null,
+        "generated_answer": "I don't know based on the available policy documents.",
+        "retrieved_sources": [
+            "policy_01.md"
+        ],
+        "source_match": null,
+        "citation_present": null,
+        "refusal": true,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 15,
+        "question": "What is the annual performance bonus percentage?",
+        "answerable": false,
+        "expected_answer": "I don't know based on the available policy documents.",
+        "expected_source": null,
+        "generated_answer": "I don't know based on the available policy documents.",
+        "retrieved_sources": [],
+        "source_match": null,
+        "citation_present": null,
+        "refusal": true,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 16,
+        "question": "What activities must new employees complete during onboarding?",
+        "answerable": true,
+        "expected_answer": "New employees must complete identity verification, documentation, orientation, and mandatory security training.",
+        "expected_source": "policy_13.md",
+        "generated_answer": "New employees must complete identity verification, documentation, orientation, and mandatory security training during onboarding. 【policy_13_chunk_0】",
+        "retrieved_sources": [
+            "policy_13.md",
+            "policy_02.md",
+            "policy_17.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 17,
+        "question": "What must departing employees do before leaving the company?",
+        "answerable": true,
+        "expected_answer": "Departing employees must return company equipment and complete the exit process. IT access must be disabled according to company procedures.",
+        "expected_source": "policy_14.md",
+        "generated_answer": "Departing employees are required to return all company equipment, complete the formal exit process, and have their IT access disabled in accordance with company procedures. [policy_14_chunk_0]",
+        "retrieved_sources": [
+            "policy_14.md",
+            "policy_13.md",
+            "policy_16.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 18,
+        "question": "Who should employees coordinate with when requesting maternity leave?",
+        "answerable": true,
+        "expected_answer": "Eligible employees may apply for maternity leave according to applicable employment laws and company procedures. Requests should be coordinated with HR.",
+        "expected_source": "policy_15.md",
+        "generated_answer": "Employees should coordinate with HR when requesting maternity leave. [policy_15_chunk_0]",
+        "retrieved_sources": [
+            "policy_15.md",
+            "policy_16.md",
+            "policy_14.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 19,
+        "question": "Where should paternity leave requests be submitted?",
+        "answerable": true,
+        "expected_answer": "Eligible employees may request paternity leave according to company policy. The request must be submitted to HR for approval.",
+        "expected_source": "policy_16.md",
+        "generated_answer": "Paternity leave requests should be submitted to HR for approval. [policy_16_chunk_0]",
+        "retrieved_sources": [
+            "policy_16.md",
+            "policy_15.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 20,
+        "question": "Who should employees discuss training requests with?",
+        "answerable": true,
+        "expected_answer": "Training requests should be discussed with the reporting manager.",
+        "expected_source": "policy_17.md",
+        "generated_answer": "Employees should discuss training requests with their reporting manager. [policy_17_chunk_0]",
+        "retrieved_sources": [
+            "policy_17.md",
+            "policy_13.md",
+            "policy_03.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 21,
+        "question": "What activities are prohibited when using company internet?",
+        "answerable": true,
+        "expected_answer": "Employees must avoid suspicious websites, unauthorized downloads, and unsafe links.",
+        "expected_source": "policy_18.md",
+        "generated_answer": "The company’s internet must be used responsibly, and employees are prohibited from:\n\n- Visiting suspicious or potentially unsafe websites.  \n- Performing unauthorized downloads.  \n- Accessing or clicking unsafe links.  \n\nThese restrictions are outlined in the Internet Usage policy [policy_18_chunk_0].",
+        "retrieved_sources": [
+            "policy_18.md",
+            "policy_19.md",
+            "policy_08.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 22,
+        "question": "Which email should employees use for business communication?",
+        "answerable": true,
+        "expected_answer": "Employees must use official company email for business communication.",
+        "expected_source": "policy_19.md",
+        "generated_answer": "Employees should use the official company email for business communication. [policy_19_chunk_0]",
+        "retrieved_sources": [
+            "policy_19.md",
+            "policy_08.md",
+            "policy_20.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 23,
+        "question": "Where should employees store important business files?",
+        "answerable": true,
+        "expected_answer": "Important business files must be stored in approved company storage locations.",
+        "expected_source": "policy_20.md",
+        "generated_answer": "Employees should store important business files in approved company storage locations. [policy_20_chunk_0]",
+        "retrieved_sources": [
+            "policy_20.md",
+            "policy_08.md",
+            "policy_14.md"
+        ],
+        "source_match": true,
+        "citation_present": true,
+        "refusal": false,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 24,
+        "question": "How many work-from-home days are allowed each month?",
+        "answerable": false,
+        "expected_answer": "I don't know based on the available policy documents.",
+        "expected_source": null,
+        "generated_answer": "I don't know based on the available policy documents.",
+        "retrieved_sources": [
+            "policy_04.md",
+            "policy_01.md",
+            "policy_03.md"
+        ],
+        "source_match": null,
+        "citation_present": null,
+        "refusal": true,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 25,
+        "question": "What is the exact amount of the annual travel allowance?",
+        "answerable": false,
+        "expected_answer": "I don't know based on the available policy documents.",
+        "expected_source": null,
+        "generated_answer": "I don't know based on the available policy documents.",
+        "retrieved_sources": [
+            "policy_06.md"
+        ],
+        "source_match": null,
+        "citation_present": null,
+        "refusal": true,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 26,
+        "question": "How many days of paternity leave are granted?",
+        "answerable": false,
+        "expected_answer": "I don't know based on the available policy documents.",
+        "expected_source": null,
+        "generated_answer": "I don't know based on the available policy documents.",
+        "retrieved_sources": [
+            "policy_16.md",
+            "policy_01.md"
+        ],
+        "source_match": null,
+        "citation_present": null,
+        "refusal": true,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 27,
+        "question": "What is the exact maternity leave duration in weeks?",
+        "answerable": false,
+        "expected_answer": "I don't know based on the available policy documents.",
+        "expected_source": null,
+        "generated_answer": "I don't know based on the available policy documents.",
+        "retrieved_sources": [
+            "policy_01.md",
+            "policy_15.md",
+            "policy_04.md"
+        ],
+        "source_match": null,
+        "citation_present": null,
+        "refusal": true,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 28,
+        "question": "How much is the employee's monthly internet reimbursement?",
+        "answerable": false,
+        "expected_answer": "I don't know based on the available policy documents.",
+        "expected_source": null,
+        "generated_answer": "I don't know based on the available policy documents.",
+        "retrieved_sources": [
+            "policy_18.md",
+            "policy_05.md"
+        ],
+        "source_match": null,
+        "citation_present": null,
+        "refusal": true,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 29,
+        "question": "How many years must employees retain company backup files?",
+        "answerable": false,
+        "expected_answer": "I don't know based on the available policy documents.",
+        "expected_source": null,
+        "generated_answer": "I don't know based on the available policy documents.",
+        "retrieved_sources": [
+            "policy_20.md",
+            "policy_14.md",
+            "policy_08.md"
+        ],
+        "source_match": null,
+        "citation_present": null,
+        "refusal": true,
+        "automated_check": "PASS"
+    },
+    {
+        "question_id": 30,
+        "question": "What is the company's official retirement age?",
+        "answerable": false,
+        "expected_answer": "I don't know based on the available policy documents.",
+        "expected_source": null,
+        "generated_answer": "I don't know based on the available policy documents.",
+        "retrieved_sources": [],
+        "source_match": null,
+        "citation_present": null,
+        "refusal": true,
+        "automated_check": "PASS"
+    }
+]

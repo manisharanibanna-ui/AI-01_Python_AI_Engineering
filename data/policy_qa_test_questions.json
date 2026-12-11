@@ -1,0 +1,108 @@
+
+[
+  {
+    "id": 1,
+    "question": "How many sick leave days do employees receive annually?",
+    "answerable": true,
+    "expected_answer": "Employees receive 12 sick leave days annually.",
+    "source": "policy_01.md"
+  },
+  {
+    "id": 2,
+    "question": "How should employees record their attendance?",
+    "answerable": true,
+    "expected_answer": "Employees must record attendance through the company attendance system.",
+    "source": "policy_02.md"
+  },
+  {
+    "id": 3,
+    "question": "Can employees work from home?",
+    "answerable": true,
+    "expected_answer": "Employees may request remote work with manager approval.",
+    "source": "policy_03.md"
+  },
+  {
+    "id": 4,
+    "question": "What are the standard company working hours?",
+    "answerable": true,
+    "expected_answer": "Working hours are 9 AM to 6 PM, Monday through Friday, including a one-hour lunch break.",
+    "source": "policy_04.md"
+  },
+  {
+    "id": 5,
+    "question": "Within how many days must employees submit reimbursement claims?",
+    "answerable": true,
+    "expected_answer": "Employees must submit receipts and reimbursement forms within 30 days of the expense.",
+    "source": "policy_05.md"
+  },
+  {
+    "id": 6,
+    "question": "Is manager approval required before booking official business travel?",
+    "answerable": true,
+    "expected_answer": "Yes. Official business travel requires manager approval before booking.",
+    "source": "policy_06.md"
+  },
+  {
+    "id": 7,
+    "question": "What is the minimum password length required?",
+    "answerable": true,
+    "expected_answer": "Employees must use strong passwords with at least 12 characters.",
+    "source": "policy_07.md"
+  },
+  {
+    "id": 8,
+    "question": "Can confidential company information be shared through personal email?",
+    "answerable": true,
+    "expected_answer": "No. Sensitive information must not be shared through personal email.",
+    "source": "policy_08.md"
+  },
+  {
+    "id": 9,
+    "question": "Where should employees report computer and software problems?",
+    "answerable": true,
+    "expected_answer": "Employees should report problems through the IT helpdesk portal.",
+    "source": "policy_09.md"
+  },
+  {
+    "id": 10,
+    "question": "Who approves software installation and access permissions?",
+    "answerable": true,
+    "expected_answer": "Employees must request software installation and access permissions from the IT department.",
+    "source": "policy_10.md"
+  },
+  {
+    "id": 11,
+    "question": "What should employees do if company equipment is lost or stolen?",
+    "answerable": true,
+    "expected_answer": "Lost or stolen equipment must be reported immediately.",
+    "source": "policy_11.md"
+  },
+  {
+    "id": 12,
+    "question": "Who should receive reports about security incidents?",
+    "answerable": true,
+    "expected_answer": "Security incidents must be reported to the IT security team immediately.",
+    "source": "policy_12.md"
+  },
+  {
+    "id": 13,
+    "question": "How many annual paid holidays does the company provide?",
+    "answerable": false,
+    "expected_answer": "I don't know based on the available policy documents.",
+    "source": null
+  },
+  {
+    "id": 14,
+    "question": "What is the company's employee health insurance coverage amount?",
+    "answerable": false,
+    "expected_answer": "I don't know based on the available policy documents.",
+    "source": null
+  },
+  {
+    "id": 15,
+    "question": "What is the annual performance bonus percentage?",
+    "answerable": false,
+    "expected_answer": "I don't know based on the available policy documents.",
+    "source": null
+  }
+]
